@@ -144,6 +144,7 @@ export function normalizeInstitutionToken(raw: string): string {
 
 export function splitInstitutionTokens(raw: string): string[] {
   return raw
+    .replace(/compact delivery and monitoring unit/gi, "CDMU")
     .split(/[/;,()+&]|\sand\s/gi)
     .map((part) => normalizeInstitutionToken(part))
     .filter((part) => part.length > 0);

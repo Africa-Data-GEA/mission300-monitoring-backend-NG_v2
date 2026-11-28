@@ -14,6 +14,7 @@ const LIVE_SOURCE_INSTITUTION_VALUES = [
   "REA DARES PMU",
   "West African Power Pool",
   "CDMU",
+  "Compact Delivery and Monitoring Unit (CDMU)",
   "Transmission Company of Nigeria",
   "TCN",
   "REA (DARES PMU)",
@@ -133,5 +134,13 @@ describe("resolveInstitutionSources", () => {
         expect(CANONICAL_INSTITUTIONS[slug]).toBeDefined();
       }
     }
+  });
+});
+
+describe("full CDMU name", () => {
+  it("is not split on the word 'and'", () => {
+    const resolution = resolveInstitutionSources("Compact Delivery and Monitoring Unit (CDMU)");
+    expect(resolution.slugs).toEqual(["cdmu"]);
+    expect(resolution.unresolved).toEqual([]);
   });
 });
